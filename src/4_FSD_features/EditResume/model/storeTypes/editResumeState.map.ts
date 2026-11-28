@@ -1,4 +1,4 @@
-import type { ResumeContent } from "../../types/resumeContent.type"
+import type { ResumeContent } from "@entities/Resume"
 
 export type editResumeStateMap = {
 	isEditing: boolean

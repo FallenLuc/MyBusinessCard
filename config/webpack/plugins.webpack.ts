@@ -31,7 +31,9 @@ export function pluginsWebpack({
 			__IS_DEV__: JSON.stringify(isDev),
 			__IS_ANALYZE__: JSON.stringify(isAnalyze),
 			__API_URL__: JSON.stringify(apiUrl),
-			__PROJECT__: JSON.stringify(project)
+			__PROJECT__: JSON.stringify(project),
+			__DEPLOY_TOKEN__: JSON.stringify(process.env.DEPLOY_TOKEN ?? ""),
+			__AUTH_PASSWORD__: JSON.stringify(process.env.AUTH_PASSWORD ?? "160321")
 		}),
 		new ForkTsCheckerWebpackPlugin({
 			typescript: {

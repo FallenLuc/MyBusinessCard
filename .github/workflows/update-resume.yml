@@ -1,0 +1,33 @@
+name: Update Resume
+run-name: Update resume.json
+on:
+    workflow_dispatch:
+        inputs:
+            content:
+                description: "Resume JSON content"
+                required: true
+                type: string
+jobs:
+    update:
+        name: Update
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  ref: dev
+
+            - name: Write resume.json
+              env:
+                  RESUME_CONTENT: ${{ github.event.inputs.content }}
+              run: |
+                  mkdir -p src/5_FSD_entities/Resume
+                  node -e "const fs=require('fs'); const c=JSON.parse(process.env.RESUME_CONTENT); fs.writeFileSync('src/5_FSD_entities/Resume/resume.json', JSON.stringify(c, null, '\t') + '\n')"
+
+            - name: Commit and push
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add src/5_FSD_entities/Resume/resume.json
+                  git commit -m "chore: update resume content" || echo "Nothing to commit"
+                  git push https://x-access-token:${{ secrets.DEPLOY_TOKEN }}@github.com/${{ github.repository }}.git HEAD:dev

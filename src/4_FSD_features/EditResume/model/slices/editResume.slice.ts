@@ -1,8 +1,9 @@
 import { buildSlice } from "@helpers/buildSlice/buildSlice.helper"
 import type { PayloadAction } from "@reduxjs/toolkit"
 
+import type { ResumeContent, ResumeContentPatch } from "@entities/Resume"
+
 import type { editResumeStateMap } from "../storeTypes/editResumeState.map"
-import type { ResumeContent, ResumeContentPatch } from "../../types/resumeContent.type"
 
 const initialState: editResumeStateMap = {
 	isEditing: false,

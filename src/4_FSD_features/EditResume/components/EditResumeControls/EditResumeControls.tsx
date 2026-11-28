@@ -2,47 +2,33 @@ import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Button, message, Space } from "antd"
 import { useCallback } from "react"
 
-import { useGetResumeQuery, usePutResumeMutation } from "../../api/resume.rtkq"
+import { useSaveResumeMutation } from "../../api/resume.rtkq"
 import { useDraft } from "../../model/selectors/editResume.selectors"
 import { useEditResumeActions } from "../../model/slices/editResume.slice"
 
-type EditResumeControlsProps = {
-	onResetAuthorization: () => void
-}
-
-export const EditResumeControls = TypedMemo((props: EditResumeControlsProps) => {
-	const { onResetAuthorization } = props
-
+export const EditResumeControls = TypedMemo(() => {
 	const draft = useDraft()
-	const { isError } = useGetResumeQuery()
-	const [putResume, { isLoading: isSaving }] = usePutResumeMutation()
+	const [saveResume, { isLoading: isSaving }] = useSaveResumeMutation()
 	const { exitEdit } = useEditResumeActions()
 	const [messageApi, contextHolder] = message.useMessage()
 
 	const handleSave = useCallback(async () => {
-		if (isError) {
-			messageApi.error("Не удалось загрузить данные резюме")
-			return
-		}
-
 		if (!draft) {
 			return
 		}
 
 		try {
-			await putResume(draft).unwrap()
-			onResetAuthorization()
+			await saveResume(draft).unwrap()
 			exitEdit()
-			messageApi.success("Изменения сохранены")
+			messageApi.success("Изменения сохранены, деплой запущен")
 		} catch {
 			messageApi.error("Не удалось сохранить изменения")
 		}
-	}, [draft, exitEdit, isError, messageApi, onResetAuthorization, putResume])
+	}, [draft, exitEdit, messageApi, saveResume])
 
 	const handleCancel = useCallback(() => {
-		onResetAuthorization()
 		exitEdit()
-	}, [exitEdit, onResetAuthorization])
+	}, [exitEdit])
 
 	return (
 		<>

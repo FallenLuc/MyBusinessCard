@@ -31,3 +31,5 @@ declare let __IS_DEV__: boolean
 declare let __IS_ANALYZE__: boolean
 declare let __API_URL__: string
 declare let __PROJECT__: "frontend" | "storybook" | "jest"
+declare let __DEPLOY_TOKEN__: string
+declare let __AUTH_PASSWORD__: string

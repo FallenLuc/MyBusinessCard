@@ -1,14 +1,12 @@
-import type { ResumeContent } from "../types/resumeContent.type"
-
-export const DEFAULT_RESUME_CONTENT: ResumeContent = {
-	headline: "Middle Frontend разработчик",
-	name: "Никита Кувашов",
-	tagline: "React · TypeScript · Redux Toolkit · FSD",
-	aboutParagraphs: [
+{
+	"headline": "Middle Frontend разработчик",
+	"name": "Никита Кувашов",
+	"tagline": "React · TypeScript · Redux Toolkit · FSD",
+	"aboutParagraphs": [
 		"Frontend-инженер с 2 годами коммерческого опыта и любовью к архитектуре. Стек: React + TypeScript, Redux Toolkit, RTK Query, Feature-Sliced Design.",
 		"Строю переиспользуемые UI-киты и универсальные процессы (валидация, отслеживание изменений), рефакторю легаси, покрываю код тестами. Умею работать с LLM и интегрировать их в проекты."
 	],
-	competencies: [
+	"competencies": [
 		"React, TypeScript, Redux Toolkit, RTK Query",
 		"Архитектура приложений (Feature-Sliced Design)",
 		"Unit-тестирование (Jest, RTL), скриншотные тесты (Storybook, Chromatic)",
@@ -20,12 +18,12 @@ export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 		"Python (backend-фичи), JavaScript (API-интеграции)",
 		"Глубокое понимание работы с LLM"
 	],
-	works: [
+	"works": [
 		{
-			position: "Frontend-разработчик",
-			nameCompany: "Noxer",
-			date: "10.2024 – 05.2026",
-			workItems: [
+			"position": "Frontend-разработчик",
+			"nameCompany": "Noxer",
+			"date": "10.2024 – 05.2026",
+			"workItems": [
 				"Спроектировал и в одиночку реализовал фронтенд админ-панели (50+ форм, разграничение доступа по ролям) на React + TypeScript по архитектуре Feature-Sliced Design",
 				"Разработал переиспользуемый UI-кит из 30+ компонентов — единый визуальный язык и фундамент для всех форм продукта",
 				"Создал универсальный движок валидации: типизированный, на любое число полей, с триггерами change/blur/submit — переиспользуется во всех формах без дублирования логики",
@@ -40,10 +38,10 @@ export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 			]
 		},
 		{
-			position: "Ведущий разработчик, Разработка сценариев для роботов",
-			nameCompany: "Т-Банк",
-			date: "04.2023 – 11.2026",
-			workItems: [
+			"position": "Ведущий разработчик, Разработка сценариев для роботов",
+			"nameCompany": "Т-Банк",
+			"date": "04.2023 – 11.2026",
+			"workItems": [
 				"Развивал голосового и чат-бота для инвестиций в продуктовой команде, совмещая роли разработчика сценариев, prompt-инженера и backend-разработчика",
 				"Разрабатывал backend-фичи бота на Python",
 				"Совместно с продакт менеджерами запустил множество Backend фичей, которые добавили LLM в бота, и улучшили классификацию потребностей клиентов",
@@ -56,17 +54,17 @@ export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 			]
 		}
 	],
-	projects: [
+	"projects": [
 		{
-			title: "Диплом Нетология: « Ресурс для оформления ЖД билетов »",
-			link: "https://github.com/FallenLuc/RailwayTicketBookingSystem",
-			tasks: [
+			"title": "Диплом Нетология: « Ресурс для оформления ЖД билетов »",
+			"link": "https://github.com/FallenLuc/RailwayTicketBookingSystem",
+			"tasks": [
 				"Реализовал многошаговую форму оформления билета с валидацией полей и сохранением состояния между шагами (React + RTK Query)",
 				"Сделал поиск и фильтрацию билетов с управлением состоянием через Redux Toolkit",
 				"Покрыл ключевые сценарии юнит-тестами (Jest)",
 				"Настроил CI на GitHub Actions: автолинтинг (ESLint, Stylelint) и прогон тестов на каждый PR"
 			],
-			technologies: [
+			"technologies": [
 				"React",
 				"TypeScript",
 				"Redux",
@@ -81,16 +79,16 @@ export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 			]
 		},
 		{
-			title: "Платформа для блогинга",
-			link: "https://github.com/FallenLuc/Advanced-Frontend-Project",
-			tasks: [
+			"title": "Платформа для блогинга",
+			"link": "https://github.com/FallenLuc/Advanced-Frontend-Project",
+			"tasks": [
 				"Реализовал авторизацию, регистрацию и личный кабинет с редактированием профиля",
 				"Собрал ленту статей с поиском, комментариями и рейтингом",
 				"Добавил мультиязычность (i18next) и переключение светлой/тёмной тем",
 				"Поднял собственный сервер на Node.js для работы с данными",
 				"Покрыл логику юнит-тестами (Jest), настроил CI на GitHub Actions"
 			],
-			technologies: [
+			"technologies": [
 				"React",
 				"TypeScript",
 				"Redux",
@@ -106,36 +104,47 @@ export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 			]
 		}
 	],
-	education: [
+	"education": [
 		{
-			title: "Курсы, тренинги:",
-			items: [
+			"title": "Курсы, тренинги:",
+			"items": [
 				{
-					title: "2022-2024 Нетология",
-					description: "Frontend разработчик с нуля до middle"
+					"title": "2022-2024 Нетология",
+					"description": "Frontend разработчик с нуля до middle"
 				},
-				{ title: "2024 Продвинутый Frontend", description: "Курс от автора Ulbi TV" },
-				{ title: "2024 Typescript", description: "Result School" },
-				{ title: "2021-2022 Java Script", description: "курсы с Udemy" },
-				{ title: "2021 От 0 до 1", description: "Курс по верстке" }
-			]
-		},
-		{
-			title: "Основное образование:",
-			items: [
 				{
-					title: "2016-2019 МТУ Москва (бывш МИРЭА)",
-					description: "«Информационные системы и технологии» - бакалавр (неоконченное)"
+					"title": "2024 Продвинутый Frontend",
+					"description": "Курс от автора Ulbi TV"
+				},
+				{
+					"title": "2024 Typescript",
+					"description": "Result School"
+				},
+				{
+					"title": "2021-2022 Java Script",
+					"description": "курсы с Udemy"
+				},
+				{
+					"title": "2021 От 0 до 1",
+					"description": "Курс по верстке"
 				}
 			]
 		},
 		{
-			title: "Дополнительная информация:",
-			items: [
+			"title": "Основное образование:",
+			"items": [
 				{
-					title: "Иностранный язык",
-					description:
-						"Английский язык (B1 — Intermediate), использую и читаю документацию на английском."
+					"title": "2016-2019 МТУ Москва (бывш МИРЭА)",
+					"description": "«Информационные системы и технологии» - бакалавр (неоконченное)"
+				}
+			]
+		},
+		{
+			"title": "Дополнительная информация:",
+			"items": [
+				{
+					"title": "Иностранный язык",
+					"description": "Английский язык (B1 — Intermediate), использую и читаю документацию на английском."
 				}
 			]
 		}

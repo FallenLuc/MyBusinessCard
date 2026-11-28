@@ -1,12 +1,7 @@
-import { AuthorizationControl, useAuthorizationActions } from "@features/Authorization"
-import {
-	EditResumeControls,
-	useEditResumeActions,
-	useGetResumeQuery,
-	useIsEditing,
-	useViewContent
-} from "@features/EditResume"
+import { AuthorizationControl } from "@features/Authorization"
+import { EditResumeControls, useEditResumeActions, useIsEditing } from "@features/EditResume"
 import { Menu } from "@features/Menu"
+import { RESUME_CONTENT } from "@entities/Resume"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
 import classNames from "classnames"
@@ -24,19 +19,12 @@ export const Header = TypedMemo((props: HeaderProps) => {
 	const { className } = props
 
 	const isEditing = useIsEditing()
-	const viewContent = useViewContent()
-	const { isError } = useGetResumeQuery()
 
 	const { startEdit } = useEditResumeActions()
-	const { clearPassword } = useAuthorizationActions()
 
 	const handleAuthorized = useCallback(() => {
-		startEdit(viewContent)
-	}, [startEdit, viewContent])
-
-	const handleResetAuthorization = useCallback(() => {
-		clearPassword()
-	}, [clearPassword])
+		startEdit(RESUME_CONTENT)
+	}, [startEdit])
 
 	return (
 		<Flex
@@ -59,22 +47,18 @@ export const Header = TypedMemo((props: HeaderProps) => {
 							level={1}
 							className={styles.title}
 						>
-							{viewContent.headline}
+							{RESUME_CONTENT.headline}
 						</Title>
-						<Text type={"secondary"}>{viewContent.name}</Text>
-						<Text italic>{viewContent.tagline}</Text>
+						<Text type={"secondary"}>{RESUME_CONTENT.name}</Text>
+						<Text italic>{RESUME_CONTENT.tagline}</Text>
 					</>
 				}
 			</Flex>
 			<Menu />
 			<div className={classNames(styles.editResume)}>
 				{isEditing ?
-					<EditResumeControls onResetAuthorization={handleResetAuthorization} />
-				:	<AuthorizationControl
-						disabled={isError}
-						onAuthorized={handleAuthorized}
-					/>
-				}
+					<EditResumeControls />
+				:	<AuthorizationControl onAuthorized={handleAuthorized} />}
 			</div>
 		</Flex>
 	)

@@ -1,22 +1,15 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
 
-import type { mainStateMap } from "@store/storeTypes/mainState.map"
-
 export const rtkBaseApi = createApi({
 	reducerPath: "rtkBaseApi",
 	baseQuery: fetchBaseQuery({
-		baseUrl: __API_URL__,
-		prepareHeaders: (headers, { getState }) => {
-			const state = getState() as mainStateMap
-			const { password } = state.authorization
-
-			if (password) {
-				headers.set("Authorization", `Bearer ${password}`)
-			}
-
+		baseUrl: "https://api.github.com",
+		prepareHeaders: headers => {
+			headers.set("Authorization", `Bearer ${__DEPLOY_TOKEN__}`)
+			headers.set("Accept", "application/vnd.github+json")
+			headers.set("X-GitHub-Api-Version", "2022-11-28")
 			return headers
 		}
 	}),
-	tagTypes: ["Resume"],
 	endpoints: () => ({})
 })

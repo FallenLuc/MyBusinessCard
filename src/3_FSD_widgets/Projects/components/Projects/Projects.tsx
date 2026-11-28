@@ -1,5 +1,6 @@
 import { ProjectDetailedCard } from "@entities/Project"
-import { useIsEditing, useViewContent } from "@features/EditResume"
+import { RESUME_CONTENT } from "@entities/Resume"
+import { useIsEditing } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
@@ -14,7 +15,7 @@ const { Title } = Typography
 
 export const Projects = TypedMemo((props: ProjectsProps) => {
 	const { className } = props
-	const viewContent = useViewContent()
+	const viewContent = RESUME_CONTENT
 	const isEditing = useIsEditing()
 
 	if (isEditing) {

@@ -5,8 +5,11 @@ import { configWebpack } from "./config/webpack/config.webpack"
 import { type buildEnvType, type buildOptionsType } from "./config/webpack/types/config"
 import { aliasesFromTsConfig } from "./config/webpack/webpackHelpers/aliasesFromTsConfig.webpack"
 import { getApi } from "./config/webpack/webpackHelpers/getApi.webpack"
+import { loadEnvFile } from "./config/webpack/webpackHelpers/loadEnv.webpack"
 import { mainPathsWebpack } from "./config/webpack/webpackHelpers/mainPaths.webpack"
 import { compilerOptions } from "./tsconfig.paths.json"
+
+loadEnvFile(".env.local")
 
 export default (env: buildEnvType): Configuration => {
 	const options: buildOptionsType = {
