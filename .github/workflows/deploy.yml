@@ -2,9 +2,18 @@ name: Deploy
 run-name: ${{ github.workflow }}; Trigger ${{ github.ref_name }}; Runner ${{ github.actor }}
 on:
     workflow_dispatch:
-    push:
-        branches:
-            - dev
+    pull_request:
+        paths-ignore:
+            - ./**/*.json
+            - .stylelintrc.js
+            - .stylelintignore
+            - .eslintignore
+            - .gitignore
+            - .prettierignore
+            - README.md
+            - yarn.lock
+            - config/**/*
+            - webpack.config.ts
 jobs:
     build:
         name: Build
