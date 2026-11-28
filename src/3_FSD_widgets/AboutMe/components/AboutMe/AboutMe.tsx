@@ -1,4 +1,5 @@
 import { AvatarImage } from "@assets/index"
+import { useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Image, Skeleton, Typography } from "antd"
@@ -17,6 +18,7 @@ const { Title, Text } = Typography
 export const AboutMe = TypedMemo((props: AboutMeProps) => {
 	const { className } = props
 	const [loaded, setLoaded] = useState(false)
+	const viewContent = useViewContent()
 
 	const onLoad = useCallback(() => setLoaded(true), [])
 	return (
@@ -38,16 +40,9 @@ export const AboutMe = TypedMemo((props: AboutMeProps) => {
 					vertical={true}
 					gap={"small"}
 				>
-					<Text>
-						Frontend-инженер с 2 годами коммерческого опыта и любовью к
-						архитектуре. Стек: React + TypeScript, Redux Toolkit, RTK Query,
-						Feature-Sliced Design.
-					</Text>
-					<Text>
-						Строю переиспользуемые UI-киты и универсальные процессы
-						(валидация, отслеживание изменений), рефакторю легаси, покрываю код
-						тестами. Умею работать с LLM и интегрировать их в проекты.
-					</Text>
+					{viewContent.aboutParagraphs.map((paragraph, i) => (
+						<Text key={i}>{paragraph}</Text>
+					))}
 				</Flex>
 
 				<Contacts />

@@ -55,10 +55,10 @@ export const Header = TypedMemo((props: HeaderProps) => {
 					level={1}
 					className={styles.title}
 				>
-					Middle Frontend разработчик
+					{viewContent.headline}
 				</Title>
-				<Text type={"secondary"}>Никита Кувашов</Text>
-				<Text italic>React · TypeScript · Redux Toolkit · FSD</Text>
+				<Text type={"secondary"}>{viewContent.name}</Text>
+				<Text italic>{viewContent.tagline}</Text>
 			</Flex>
 			<Menu />
 			<div className={styles.editResume}>
