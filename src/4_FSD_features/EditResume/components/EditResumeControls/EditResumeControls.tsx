@@ -2,11 +2,7 @@ import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Button, message, Space } from "antd"
 import { useCallback } from "react"
 
-import {
-	putResumeMutationOptions,
-	useGetResumeQuery,
-	usePutResumeMutation
-} from "../../api/resume.rtkq"
+import { useGetResumeQuery, usePutResumeMutation } from "../../api/resume.rtkq"
 import { useDraft } from "../../model/selectors/editResume.selectors"
 import { useEditResumeActions } from "../../model/slices/editResume.slice"
 
@@ -19,7 +15,7 @@ export const EditResumeControls = TypedMemo((props: EditResumeControlsProps) => 
 
 	const draft = useDraft()
 	const { isError } = useGetResumeQuery()
-	const [putResume, { isLoading: isSaving }] = usePutResumeMutation(putResumeMutationOptions)
+	const [putResume, { isLoading: isSaving }] = usePutResumeMutation()
 	const { exitEdit } = useEditResumeActions()
 	const [messageApi, contextHolder] = message.useMessage()
 
