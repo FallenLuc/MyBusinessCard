@@ -27,10 +27,10 @@
 			"@customTypes/*": ["./src/6_FSD_shared/types/*"],
 			"@sharedProviders/*": ["./src/6_FSD_shared/providers/*"],
 
-			"@decorators/*": ["./src/6_FSD_shared/lib/decorators/*"],
-			"@helpers/*": ["./src/6_FSD_shared/lib/helpers/*"],
-			"@mocks/*": ["./src/6_FSD_shared/lib/mocks/*"],
-			"@hooks/*": ["./src/6_FSD_shared/lib/hooks/*"]
+			"@decorators/*": ["./src/6_FSD_shared/decorators/*"],
+			"@helpers/*": ["./src/6_FSD_shared/helpers/*"],
+			"@mocks/*": ["./src/6_FSD_shared/mocks/*"],
+			"@hooks/*": ["./src/6_FSD_shared/hooks/*"]
 		}
 	}
 }

@@ -28,12 +28,14 @@ export const WorkDetailedCard = TypedMemo((props: WorkDetailedCardProps) => {
 				gap={"middle"}
 				wrap={"wrap"}
 			>
-				<Image
-					preview={false}
-					width={250}
-					src={iconCompany}
-					alt={nameCompany}
-				/>
+				{iconCompany && (
+					<Image
+						preview={false}
+						width={250}
+						src={iconCompany}
+						alt={nameCompany}
+					/>
+				)}
 
 				<Flex vertical>
 					<Title level={4}>{`${nameCompany}, ${position}`}</Title>

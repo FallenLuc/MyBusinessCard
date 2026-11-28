@@ -1,0 +1,7 @@
+.loader {
+	background-color: #fff !important;
+
+	:global(.ant-spin-dot-item) {
+		background-color: var(--accent-color);
+	}
+}

@@ -1,4 +1,5 @@
 import { AvatarImage } from "@assets/index"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Image, Skeleton, Typography } from "antd"
@@ -6,6 +7,7 @@ import { Flex, Image, Skeleton, Typography } from "antd"
 import classNames from "classnames"
 import { useCallback, useState } from "react"
 import { Contacts } from "../Contacts/Contacts"
+import { EditableAboutMe } from "../EditableAboutMe/EditableAboutMe"
 import styles from "./AboutMe.module.scss"
 
 type AboutMeProps = {
@@ -17,8 +19,15 @@ const { Title, Text } = Typography
 export const AboutMe = TypedMemo((props: AboutMeProps) => {
 	const { className } = props
 	const [loaded, setLoaded] = useState(false)
+	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
 
 	const onLoad = useCallback(() => setLoaded(true), [])
+
+	if (isEditing) {
+		return <EditableAboutMe />
+	}
+
 	return (
 		<Flex
 			className={classNames(styles.AboutMe, className)}
@@ -38,16 +47,9 @@ export const AboutMe = TypedMemo((props: AboutMeProps) => {
 					vertical={true}
 					gap={"small"}
 				>
-					<Text>
-						Frontend-инженер с 2 годами коммерческого опыта и любовью к
-						архитектуре. Стек: React + TypeScript, Redux Toolkit, RTK Query,
-						Feature-Sliced Design.
-					</Text>
-					<Text>
-						Строю переиспользуемые UI-киты и универсальные процессы
-						(валидация, отслеживание изменений), рефакторю легаси, покрываю код
-						тестами. Умею работать с LLM и интегрировать их в проекты.
-					</Text>
+					{viewContent.aboutParagraphs.map((paragraph, i) => (
+						<Text key={i}>{paragraph}</Text>
+					))}
 				</Flex>
 
 				<Contacts />

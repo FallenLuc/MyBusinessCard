@@ -1,7 +1,17 @@
+import { AuthorizationControl, useAuthorizationActions } from "@features/Authorization"
+import {
+	EditResumeControls,
+	useEditResumeActions,
+	useGetResumeQuery,
+	useIsEditing,
+	useViewContent
+} from "@features/EditResume"
 import { Menu } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
 import classNames from "classnames"
+import { useCallback } from "react"
+import { EditableHeader } from "../EditableHeader/EditableHeader"
 import styles from "./Header.module.scss"
 
 type HeaderProps = {
@@ -12,6 +22,21 @@ const { Title, Text } = Typography
 
 export const Header = TypedMemo((props: HeaderProps) => {
 	const { className } = props
+
+	const isEditing = useIsEditing()
+	const viewContent = useViewContent()
+	const { isError } = useGetResumeQuery()
+
+	const { startEdit } = useEditResumeActions()
+	const { clearPassword } = useAuthorizationActions()
+
+	const handleAuthorized = useCallback(() => {
+		startEdit(viewContent)
+	}, [startEdit, viewContent])
+
+	const handleResetAuthorization = useCallback(() => {
+		clearPassword()
+	}, [clearPassword])
 
 	return (
 		<Flex
@@ -27,16 +52,30 @@ export const Header = TypedMemo((props: HeaderProps) => {
 				vertical={true}
 				gap={"small"}
 			>
-				<Title
-					level={1}
-					className={styles.title}
-				>
-					Middle Frontend разработчик
-				</Title>
-				<Text type={"secondary"}>Никита Кувашов</Text>
-				<Text italic>React · TypeScript · Redux Toolkit · FSD</Text>
+				{isEditing ?
+					<EditableHeader />
+				:	<>
+						<Title
+							level={1}
+							className={styles.title}
+						>
+							{viewContent.headline}
+						</Title>
+						<Text type={"secondary"}>{viewContent.name}</Text>
+						<Text italic>{viewContent.tagline}</Text>
+					</>
+				}
 			</Flex>
 			<Menu />
+			<div className={styles.editResume}>
+				{isEditing ?
+					<EditResumeControls onResetAuthorization={handleResetAuthorization} />
+				:	<AuthorizationControl
+						disabled={isError}
+						onAuthorized={handleAuthorized}
+					/>
+				}
+			</div>
 		</Flex>
 	)
 })

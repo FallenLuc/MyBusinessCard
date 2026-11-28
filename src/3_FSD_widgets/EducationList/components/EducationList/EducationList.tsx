@@ -1,11 +1,12 @@
 import { ReadOutlined } from "@ant-design/icons"
 import { type dataEducation } from "@entities/Education"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, List, Typography } from "antd"
 import classNames from "classnames"
 import { type ReactNode, useCallback } from "react"
-import { educationListConstant } from "../../constant/educationList.constant"
+import { EditableEducationList } from "../EditableEducationList/EditableEducationList"
 import styles from "./EducationList.module.scss"
 
 type EducationListProps = {
@@ -16,8 +17,10 @@ const { Title } = Typography
 
 export const EducationList = TypedMemo((props: EducationListProps) => {
 	const { className } = props
+	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
 
-	const renderFunction: (item: dataEducation, i: number) => ReactNode = useCallback(
+	const renderFunction: (item: dataEducation) => ReactNode = useCallback(
 		item => (
 			<List.Item>
 				<List.Item.Meta
@@ -30,6 +33,10 @@ export const EducationList = TypedMemo((props: EducationListProps) => {
 		[]
 	)
 
+	if (isEditing) {
+		return <EditableEducationList />
+	}
+
 	return (
 		<Flex
 			className={classNames(className, "section")}
@@ -40,47 +47,20 @@ export const EducationList = TypedMemo((props: EducationListProps) => {
 		>
 			<Title level={2}>Образование</Title>
 
-			<Flex vertical>
-				<Title level={3}>Курсы, тренинги:</Title>
+			{viewContent.education.map((group, i) => (
+				<Flex
+					vertical
+					key={i}
+				>
+					<Title level={3}>{group.title}</Title>
 
-				<List
-					bordered
-					dataSource={educationListConstant}
-					renderItem={renderFunction}
-				/>
-			</Flex>
-
-			<Flex vertical>
-				<Title level={3}>Основное образование:</Title>
-
-				<List bordered>
-					<List.Item>
-						<List.Item.Meta
-							avatar={<ReadOutlined className={styles.icon} />}
-							title={"2016-2019 МТУ Москва (бывш МИРЭА)"}
-							description={
-								"«Информационные системы и технологии» - бакалавр (неоконченное)"
-							}
-						/>
-					</List.Item>
-				</List>
-			</Flex>
-
-			<Flex vertical>
-				<Title level={3}>Дополнительная информация:</Title>
-
-				<List bordered>
-					<List.Item>
-						<List.Item.Meta
-							avatar={<ReadOutlined className={styles.icon} />}
-							title={"Иностранный язык"}
-							description={
-								"Английский язык (B1 — Intermediate), использую и читаю документацию на английском."
-							}
-						/>
-					</List.Item>
-				</List>
-			</Flex>
+					<List
+						bordered
+						dataSource={group.items}
+						renderItem={renderFunction}
+					/>
+				</Flex>
+			))}
 		</Flex>
 	)
 })

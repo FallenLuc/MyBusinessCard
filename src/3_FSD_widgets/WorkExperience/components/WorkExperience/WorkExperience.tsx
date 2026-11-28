@@ -1,9 +1,13 @@
+import { noxerIconUrl, tBankIconUrl } from "@assets/index"
 import { WorkDetailedCard } from "@entities/Work"
+import type { dataWorkType } from "@entities/Work"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
 import classNames from "classnames"
-import { workInformation } from "../../constants/workInformation.constant"
+import { useMemo } from "react"
+import { EditableWorkExperience } from "../EditableWorkExperience/EditableWorkExperience"
 
 type WorkExperienceProps = {
 	className?: string
@@ -11,8 +15,28 @@ type WorkExperienceProps = {
 
 const { Title } = Typography
 
+const companyIcons: Record<string, string> = {
+	Noxer: noxerIconUrl,
+	"Т-Банк": tBankIconUrl
+}
+
 export const WorkExperience = TypedMemo((props: WorkExperienceProps) => {
 	const { className } = props
+	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
+
+	const works = useMemo(
+		() =>
+			viewContent.works.map<dataWorkType>(item => ({
+				...item,
+				iconCompany: companyIcons[item.nameCompany] ?? ""
+			})),
+		[viewContent.works]
+	)
+
+	if (isEditing) {
+		return <EditableWorkExperience />
+	}
 
 	return (
 		<Flex
@@ -26,7 +50,7 @@ export const WorkExperience = TypedMemo((props: WorkExperienceProps) => {
 				vertical
 				gap={"large"}
 			>
-				{workInformation.map((itemWr, i) => (
+				{works.map((itemWr, i) => (
 					<WorkDetailedCard
 						key={i}
 						card={itemWr}
