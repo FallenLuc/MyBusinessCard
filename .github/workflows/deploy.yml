@@ -2,18 +2,9 @@ name: Deploy
 run-name: ${{ github.workflow }}; Trigger ${{ github.ref_name }}; Runner ${{ github.actor }}
 on:
     workflow_dispatch:
-    pull_request:
-        paths-ignore:
-            - ./**/*.json
-            - .stylelintrc.js
-            - .stylelintignore
-            - .eslintignore
-            - .gitignore
-            - .prettierignore
-            - README.md
-            - yarn.lock
-            - config/**/*
-            - webpack.config.ts
+    push:
+        branches:
+            - dev
 jobs:
     build:
         name: Build
@@ -29,6 +20,9 @@ jobs:
               id: build
               run: pnpm build:prod
               shell: bash
+              env:
+                  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+                  AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
 
             - name: Upload static files as artifact
               id: deployment

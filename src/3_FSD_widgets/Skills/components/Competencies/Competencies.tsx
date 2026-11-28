@@ -1,5 +1,5 @@
 import { checkIconUrl } from "@assets/index"
-import { useViewContent } from "@features/EditResume"
+import { RESUME_CONTENT } from "@entities/Resume"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Avatar, Flex, List, Typography } from "antd"
 import styles from "./Competencies.module.scss"
@@ -8,7 +8,7 @@ const { Title } = Typography
 const { Item } = List
 
 export const Competencies = TypedMemo(() => {
-	const viewContent = useViewContent()
+	const viewContent = RESUME_CONTENT
 
 	return (
 		<Flex vertical>

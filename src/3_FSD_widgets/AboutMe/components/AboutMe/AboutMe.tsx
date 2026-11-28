@@ -1,5 +1,6 @@
 import { AvatarImage } from "@assets/index"
-import { useIsEditing, useViewContent } from "@features/EditResume"
+import { RESUME_CONTENT } from "@entities/Resume"
+import { useIsEditing } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Image, Skeleton, Typography } from "antd"
@@ -19,7 +20,7 @@ const { Title, Text } = Typography
 export const AboutMe = TypedMemo((props: AboutMeProps) => {
 	const { className } = props
 	const [loaded, setLoaded] = useState(false)
-	const viewContent = useViewContent()
+	const viewContent = RESUME_CONTENT
 	const isEditing = useIsEditing()
 
 	const onLoad = useCallback(() => setLoaded(true), [])
