@@ -1,3 +1,4 @@
+import { EditResumeLoader } from "@features/EditResume"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { AboutMe } from "@widgets/AboutMe"
 import { EducationList } from "@widgets/EducationList"
@@ -31,6 +32,7 @@ export const MainPage = TypedMemo((props: MainPageProps) => {
 				<EducationList />
 				<Footer />
 			</Flex>
+			<EditResumeLoader />
 		</div>
 	)
 })

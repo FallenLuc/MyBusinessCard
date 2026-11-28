@@ -8,6 +8,14 @@
 	margin-bottom: 0 !important;
 }
 
+.editResume {
+	position: fixed;
+
+	z-index: 20;
+	top: 16px;
+	right: 16px;
+}
+
 @include media.auto-media("max", "md") {
 	.Header {
 		flex-direction: column-reverse;
