@@ -8,8 +8,8 @@ type resultType<T, Args extends any[]> = [hookType<T, Args>, selectorType<T, Arg
 
 /**
  * Обертка для селектора, которая возвращает сам селектор, и хук селектора, который можно использовать без dispatch
- * @param {selectorType<T, Args>} selector - функция селектора
- * @returns {resultType<T, Args>} - массив из функция селектора и хука селектора [useSelector, selector]
+ * @param selector - функция селектора
+ * @returns - массив из функция селектора и хука селектора [useSelector, selector]
  */
 
 export function buildSelector<T, Args extends any[]>(

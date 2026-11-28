@@ -10,9 +10,9 @@ import { bindActionCreators, createSlice } from "@reduxjs/toolkit"
 import { useMemo } from "react"
 
 /**
- * Кастомный slice сreator. Особенностью является дополнитльный возвращаемый параметр useActions. Внутри него хранятся actions, которые можно использовать без вызова использования dispatch. Их просто можно вызывать в любом месте компонента, а вызов dispatch зашит внутри кастомной обертки.
- * @param {CreateSliceOptions<State, CaseReducers, Name, ReducerPath, Selectors>} options - такие же параметры, как и у createSlice из reduxToolkit
- * @returns {Slice<State, CaseReducers, Name, ReducerPath, Selectors> & {useActions: () => CaseReducerActions<CaseReducers, Name>}} -  все тоже самое, что возвращает reduxToolkit, только дополнительное поле useActions с actions - кастомными обертками над обычными actions, которые можно использоватье без вызова dispatch.
+ * Кастомный slice creator. Особенностью является дополнитльный возвращаемый параметр useActions. Внутри него хранятся actions, которые можно использовать без вызова использования dispatch. Их просто можно вызывать в любом месте компонента, а вызов dispatch зашит внутри кастомной обертки.
+ * @param options - такие же параметры, как и у createSlice из reduxToolkit
+ * @returns -  все тоже самое, что возвращает reduxToolkit, только дополнительное поле useActions с actions - кастомными обертками над обычными actions, которые можно использоватье без вызова dispatch.
  */
 
 export function buildSlice<
