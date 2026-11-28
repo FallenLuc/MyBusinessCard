@@ -9,6 +9,7 @@ on:
                 type: string
 permissions:
     contents: write
+    actions: write
 jobs:
     update:
         name: Update
@@ -33,3 +34,13 @@ jobs:
                   git add src/5_FSD_entities/Resume/resume.json
                   git commit -m "chore: update resume content" || echo "Nothing to commit"
                   git push https://x-access-token:${{ secrets.DEPLOY_TOKEN }}@github.com/${{ github.repository }}.git HEAD:dev
+
+            - name: Trigger deploy
+              run: |
+                  curl -sSf -X POST \
+                      -H "Authorization: Bearer ${{ github.token }}" \
+                      -H "Accept: application/vnd.github+json" \
+                      -H "X-GitHub-Api-Version: 2022-11-28" \
+                      -H "Content-Type: application/json" \
+                      "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" \
+                      -d '{"ref":"dev"}'
