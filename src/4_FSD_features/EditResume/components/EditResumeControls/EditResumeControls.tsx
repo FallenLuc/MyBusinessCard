@@ -2,7 +2,11 @@ import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Button, message, Space } from "antd"
 import { useCallback } from "react"
 
-import { useGetResumeQuery, usePutResumeMutation } from "../../api/resume.rtkq"
+import {
+	putResumeMutationOptions,
+	useGetResumeQuery,
+	usePutResumeMutation
+} from "../../api/resume.rtkq"
 import { useDraft } from "../../model/selectors/editResume.selectors"
 import { useEditResumeActions } from "../../model/slices/editResume.slice"
 
@@ -15,8 +19,8 @@ export const EditResumeControls = TypedMemo((props: EditResumeControlsProps) => 
 
 	const draft = useDraft()
 	const { isError } = useGetResumeQuery()
-	const [putResume, { isLoading: isSaving }] = usePutResumeMutation()
-	const { setSaving, exitEdit } = useEditResumeActions()
+	const [putResume, { isLoading: isSaving }] = usePutResumeMutation(putResumeMutationOptions)
+	const { exitEdit } = useEditResumeActions()
 	const [messageApi, contextHolder] = message.useMessage()
 
 	const handleSave = useCallback(async () => {
@@ -29,8 +33,6 @@ export const EditResumeControls = TypedMemo((props: EditResumeControlsProps) => 
 			return
 		}
 
-		setSaving(true)
-
 		try {
 			await putResume(draft).unwrap()
 			onResetAuthorization()
@@ -38,10 +40,8 @@ export const EditResumeControls = TypedMemo((props: EditResumeControlsProps) => 
 			messageApi.success("Изменения сохранены")
 		} catch {
 			messageApi.error("Не удалось сохранить изменения")
-		} finally {
-			setSaving(false)
 		}
-	}, [draft, exitEdit, isError, messageApi, onResetAuthorization, putResume, setSaving])
+	}, [draft, exitEdit, isError, messageApi, onResetAuthorization, putResume])
 
 	const handleCancel = useCallback(() => {
 		onResetAuthorization()

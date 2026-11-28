@@ -8,8 +8,6 @@ const selectGetResumeResult = resumeRtkq.endpoints.getResume.select()
 
 export const [useIsEditing] = buildSelector(state => state.editResume.isEditing)
 
-export const [useIsSaving] = buildSelector(state => state.editResume.isSaving)
-
 export const [useDraft] = buildSelector(state => state.editResume.draft)
 
 export const [useViewContent] = buildCreateSelector([selectGetResumeResult], result =>

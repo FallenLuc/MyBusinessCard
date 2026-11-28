@@ -1,13 +1,16 @@
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Spin } from "antd"
 
-import { useGetResumeQuery } from "../../api/resume.rtkq"
-import { useIsSaving } from "../../model/selectors/editResume.selectors"
+import {
+	putResumeMutationOptions,
+	useGetResumeQuery,
+	usePutResumeMutation
+} from "../../api/resume.rtkq"
 import styles from "./EditResumeLoader.module.scss"
 
 export const EditResumeLoader = TypedMemo(() => {
 	const { isLoading } = useGetResumeQuery()
-	const isSaving = useIsSaving()
+	const [, { isLoading: isSaving }] = usePutResumeMutation(putResumeMutationOptions)
 
 	return (
 		<Spin

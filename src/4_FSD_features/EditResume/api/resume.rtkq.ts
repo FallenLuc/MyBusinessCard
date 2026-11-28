@@ -27,4 +27,10 @@ export const resumeRtkq = rtkBaseApi.injectEndpoints({
 	})
 })
 
+export const RESUME_SAVE_MUTATION_CACHE_KEY = "resume-save"
+
+export const putResumeMutationOptions = {
+	fixedCacheKey: RESUME_SAVE_MUTATION_CACHE_KEY
+}
+
 export const { useGetResumeQuery, usePutResumeMutation } = resumeRtkq
