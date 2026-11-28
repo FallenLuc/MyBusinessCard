@@ -1,9 +1,11 @@
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Button, message } from "antd"
+import classNames from "classnames"
 import { useCallback } from "react"
 
 import { useCheckPasswordMutation } from "../../api/checkPassword.rtkq"
 import { useAuthorizationActions } from "../../model/slices/authorization.slice"
+import styles from "./AuthorizationControl.module.scss"
 
 type AuthorizationControlProps = {
 	onAuthorized: () => void
@@ -39,6 +41,7 @@ export const AuthorizationControl = TypedMemo((props: AuthorizationControlProps)
 		<>
 			{contextHolder}
 			<Button
+				className={classNames(styles.AuthControl)}
 				disabled={disabled}
 				loading={isAuthorizing}
 				onClick={handleAuthorize}

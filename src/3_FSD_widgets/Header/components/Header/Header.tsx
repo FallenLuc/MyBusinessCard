@@ -67,7 +67,7 @@ export const Header = TypedMemo((props: HeaderProps) => {
 				}
 			</Flex>
 			<Menu />
-			<div className={styles.editResume}>
+			<div className={classNames(styles.editResume)}>
 				{isEditing ?
 					<EditResumeControls onResetAuthorization={handleResetAuthorization} />
 				:	<AuthorizationControl
