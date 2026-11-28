@@ -1,0 +1,11 @@
+@use "@styles/includes/media.mixin";
+
+.AuthControl {
+	display: block;
+}
+
+@include media.auto-media("max", "xl") {
+	.AuthControl {
+		display: none;
+	}
+}

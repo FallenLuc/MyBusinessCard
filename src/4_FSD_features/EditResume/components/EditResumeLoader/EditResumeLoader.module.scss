@@ -1,5 +1,9 @@
 .loader {
+	height: 100dvh !important;
+
 	background-color: #fff !important;
+
+	pointer-events: auto !important;
 
 	:global(.ant-spin-dot-item) {
 		background-color: var(--accent-color);

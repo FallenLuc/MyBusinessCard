@@ -6,7 +6,6 @@ import type { ResumeContent, ResumeContentPatch } from "../../types/resumeConten
 
 const initialState: editResumeStateMap = {
 	isEditing: false,
-	isSaving: false,
 	draft: null
 }
 
@@ -22,9 +21,6 @@ export const { reducer: editResumeReducer, useActions: useEditResumeActions } = 
 			if (state.draft) {
 				state.draft = { ...state.draft, ...action.payload }
 			}
-		},
-		setSaving: (state, action: PayloadAction<boolean>) => {
-			state.isSaving = action.payload
 		},
 		exitEdit: state => {
 			state.draft = null
