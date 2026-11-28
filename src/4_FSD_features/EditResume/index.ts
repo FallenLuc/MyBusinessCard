@@ -6,6 +6,7 @@ export {
 	RESUME_CONTENT_KEYS,
 	type ResumeContentKey
 } from "./constants/resumeContent.constant"
+export { readFormValues } from "./helpers/readFormValues.helper"
 export { editResumeReducer, useEditResumeActions } from "./model/slices/editResume.slice"
 export {
 	useDraft,

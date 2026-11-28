@@ -1,12 +1,13 @@
 import { noxerIconUrl, tBankIconUrl } from "@assets/index"
 import { WorkDetailedCard } from "@entities/Work"
 import type { dataWorkType } from "@entities/Work"
-import { useViewContent } from "@features/EditResume"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
 import classNames from "classnames"
 import { useMemo } from "react"
+import { EditableWorkExperience } from "../EditableWorkExperience/EditableWorkExperience"
 
 type WorkExperienceProps = {
 	className?: string
@@ -22,6 +23,7 @@ const companyIcons: Record<string, string> = {
 export const WorkExperience = TypedMemo((props: WorkExperienceProps) => {
 	const { className } = props
 	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
 
 	const works = useMemo(
 		() =>
@@ -31,6 +33,10 @@ export const WorkExperience = TypedMemo((props: WorkExperienceProps) => {
 			})),
 		[viewContent.works]
 	)
+
+	if (isEditing) {
+		return <EditableWorkExperience />
+	}
 
 	return (
 		<Flex

@@ -1,11 +1,12 @@
 import { ReadOutlined } from "@ant-design/icons"
 import { type dataEducation } from "@entities/Education"
-import { useViewContent } from "@features/EditResume"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, List, Typography } from "antd"
 import classNames from "classnames"
 import { type ReactNode, useCallback } from "react"
+import { EditableEducationList } from "../EditableEducationList/EditableEducationList"
 import styles from "./EducationList.module.scss"
 
 type EducationListProps = {
@@ -17,6 +18,7 @@ const { Title } = Typography
 export const EducationList = TypedMemo((props: EducationListProps) => {
 	const { className } = props
 	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
 
 	const renderFunction: (item: dataEducation) => ReactNode = useCallback(
 		item => (
@@ -30,6 +32,10 @@ export const EducationList = TypedMemo((props: EducationListProps) => {
 		),
 		[]
 	)
+
+	if (isEditing) {
+		return <EditableEducationList />
+	}
 
 	return (
 		<Flex

@@ -1,5 +1,5 @@
 import { AvatarImage } from "@assets/index"
-import { useViewContent } from "@features/EditResume"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Image, Skeleton, Typography } from "antd"
@@ -7,6 +7,7 @@ import { Flex, Image, Skeleton, Typography } from "antd"
 import classNames from "classnames"
 import { useCallback, useState } from "react"
 import { Contacts } from "../Contacts/Contacts"
+import { EditableAboutMe } from "../EditableAboutMe/EditableAboutMe"
 import styles from "./AboutMe.module.scss"
 
 type AboutMeProps = {
@@ -19,8 +20,14 @@ export const AboutMe = TypedMemo((props: AboutMeProps) => {
 	const { className } = props
 	const [loaded, setLoaded] = useState(false)
 	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
 
 	const onLoad = useCallback(() => setLoaded(true), [])
+
+	if (isEditing) {
+		return <EditableAboutMe />
+	}
+
 	return (
 		<Flex
 			className={classNames(styles.AboutMe, className)}

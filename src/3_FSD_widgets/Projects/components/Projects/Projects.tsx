@@ -1,9 +1,10 @@
 import { ProjectDetailedCard } from "@entities/Project"
-import { useViewContent } from "@features/EditResume"
+import { useIsEditing, useViewContent } from "@features/EditResume"
 import { menuItems } from "@features/Menu"
 import { TypedMemo } from "@sharedProviders/TypedMemo"
 import { Flex, Typography } from "antd"
 import classNames from "classnames"
+import { EditableProjects } from "../EditableProjects/EditableProjects"
 
 type ProjectsProps = {
 	className?: string
@@ -14,6 +15,11 @@ const { Title } = Typography
 export const Projects = TypedMemo((props: ProjectsProps) => {
 	const { className } = props
 	const viewContent = useViewContent()
+	const isEditing = useIsEditing()
+
+	if (isEditing) {
+		return <EditableProjects />
+	}
 
 	return (
 		<Flex
