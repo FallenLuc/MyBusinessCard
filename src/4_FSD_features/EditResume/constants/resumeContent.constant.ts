@@ -1,18 +1,5 @@
 import type { ResumeContent } from "../types/resumeContent.type"
 
-export const RESUME_CONTENT_KEYS = {
-	headline: "headline",
-	name: "name",
-	tagline: "tagline",
-	aboutParagraphs: "aboutParagraphs",
-	competencies: "competencies",
-	works: "works",
-	projects: "projects",
-	education: "education"
-} as const
-
-export type ResumeContentKey = keyof typeof RESUME_CONTENT_KEYS
-
 export const DEFAULT_RESUME_CONTENT: ResumeContent = {
 	headline: "Middle Frontend разработчик",
 	name: "Никита Кувашов",
