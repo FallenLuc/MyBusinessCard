@@ -26,7 +26,7 @@ export const Contacts = TypedMemo((props: ContactsProps) => {
 					className={styles.link}
 				>
 					<SendOutlined className={styles.icon} />
-					<Text className={styles.text}>Telegram</Text>
+					<Text className={styles.text}>Telegram @fallenLuc +79254102724 </Text>
 				</a>
 				<a
 					href={"tel:+79254102724"}
@@ -36,14 +36,14 @@ export const Contacts = TypedMemo((props: ContactsProps) => {
 						rotate={90}
 						className={styles.icon}
 					/>
-					<Text className={styles.text}>Телефон</Text>
+					<Text className={styles.text}>Телефон +79254102724</Text>
 				</a>
 				<a
 					href={"mailto:fallen.luc.private@meridiansteam.com"}
 					className={styles.link}
 				>
 					<MailOutlined className={styles.icon} />
-					<Text className={styles.text}>Почта</Text>
+					<Text className={styles.text}>Почта fallen.luc.private@meridiansteam.com</Text>
 				</a>
 
 				<a
@@ -53,7 +53,7 @@ export const Contacts = TypedMemo((props: ContactsProps) => {
 					rel="noreferrer"
 				>
 					<GithubOutlined className={styles.icon} />
-					<Text className={styles.text}>GitHub</Text>
+					<Text className={styles.text}>GitHub https://github.com/FallenLuc</Text>
 				</a>
 			</Flex>
 		</Flex>
